@@ -3,7 +3,7 @@ import './App.css';
 
 const projects = [
   { name: 'CampusConnect', category: 'Campus services platform', type: 'Web', code: 'campussconnect', live: 'https://campussconnect-jadogj3t6-azmatalis-projects.vercel.app', description: 'A campus platform with a React web portal, Flutter student app, and Node.js/Express API. Announcements, events, societies, academic resources, and study planning in one place. This preview may require Vercel sign-in.', visual: 'campus', label: 'CAMPUSCONNECT', tags: ['React', 'Flutter', 'Node.js', 'MongoDB'] },
-  { name: 'CampusCart', category: 'Full-stack web', type: 'Web', code: 'web-project', description: 'A student marketplace built with the MERN stack.', visual: 'market', label: 'CAMPUSCART', sub: 'Good finds. Great connections.', tags: ['React', 'Node.js', 'MongoDB'] },
+  { name: 'CampusCart', live: 'https://web-project-theta-gray.vercel.app/', category: 'Full-stack web', type: 'Web', code: 'web-project', description: 'A student marketplace built with the MERN stack.', visual: 'market', label: 'CAMPUSCART', sub: 'Good finds. Great connections.', tags: ['React', 'Node.js', 'MongoDB'] },
   { name: 'SMC Trainer', category: 'Interactive learning', type: 'Web', code: 'smctrainer', description: 'An interactive space to practice chart structure and trading concepts.', visual: 'chart', label: 'STRUCTURE LAB', sub: 'See the structure. Build your intuition.', tags: ['JavaScript', 'Charts', 'Learning'] },
   { name: 'Mobile App Collection', category: 'Flutter development', type: 'Mobile', code: 'mad-project', description: 'Mobile development work, interfaces, and application experiments.', visual: 'mobile', label: 'MADE FOR MOBILE.', sub: 'Small screens. Thoughtful experiences.', tags: ['Flutter', 'Dart', 'Mobile UI'] },
 ];
