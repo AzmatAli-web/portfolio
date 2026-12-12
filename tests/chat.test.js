@@ -56,3 +56,19 @@ test('throttles repeated requests on a warm instance', async () => {
   const denied = await handleChat(request(undefined, headers), noKey);
   assert.equal(denied.status, 429); assert.equal(denied.headers.get('retry-after'), '60');
 });
+
+test('guide distinguishes the campus projects and does not guess rates or experience', async () => {
+  const { portfolioAnswer, profile } = await import('../server/profile.js');
+  assert.match(portfolioAnswer('Tell me about CampusCart'), /marketplace/);
+  assert.match(portfolioAnswer('Tell me about CampusConnect'), /campus services/);
+  assert.match(portfolioAnswer('What is his hourly rate?'), /don’t have a confirmed rate/);
+  assert.match(portfolioAnswer('Does he have five years of professional experience?'), /don’t have that verified detail/);
+  assert.match(portfolioAnswer('What services does he offer?'), /bug fixing/);
+  assert.match(portfolioAnswer('Which languages does he speak?'), /English, Urdu, and Pashto/);
+  assert.match(profile, /Planned stack/);
+  assert.match(portfolioAnswer('When does he graduate?'), /expected in 2027/);
+  assert.match(portfolioAnswer('Why should I hire him?'), /concrete projects to review/);
+  assert.match(profile, /Degree period: 2023–2027/);
+  assert.match(profile, /Do not pressure visitors/);
+  assert.match(profile, /repository is still named web-project/);
+});
