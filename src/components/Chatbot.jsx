@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FiMessageCircle, FiX } from 'react-icons/fi';
 import './Chatbot.css';
 
 const suggestions = ['What are Azmat’s skills?', 'Tell me about CampusConnect', 'Show me CampusCart', 'How can I contact Azmat?'];
@@ -17,7 +18,7 @@ export default function Chatbot() {
   const abort = useRef(null);
   const pending = useRef(false);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
-  useEffect(() => { if (open) end.current?.scrollIntoView({ block: 'nearest' }); }, [open, messages, busy]);
+  useEffect(() => { if (open && messages.length > 1) end.current?.scrollIntoView({ block: 'nearest' }); }, [open, messages, busy]);
   useEffect(() => () => abort.current?.abort(), []);
   function close() { setOpen(false); trigger.current?.focus(); }
   function clear() {
@@ -53,7 +54,7 @@ export default function Chatbot() {
   }
   return <div className="chat-widget">
     {open && <section id="azmat-chat" className="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); close(); } }}>
-      <header className="chat-header"><span className="chat-avatar" aria-hidden="true">✳</span><div><h2 id="chat-title">Azmat’s Assistant</h2><span>{mode === 'ai' ? 'AI portfolio assistant' : mode === 'guide' ? 'Portfolio guide · AI currently unavailable' : 'Your guide to my work'}</span></div><button type="button" onClick={close} aria-label="Close chat">×</button></header>
+      <header className="chat-header"><FiMessageCircle className="chat-avatar" aria-hidden="true" /><div><h2 id="chat-title">Azmat’s Assistant</h2><span>{mode === 'ai' ? 'AI portfolio assistant' : mode === 'guide' ? 'Portfolio guide · AI currently unavailable' : 'Your guide to my work'}</span></div><button type="button" onClick={close} aria-label="Close chat">×</button></header>
       <div className="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
         {messages.map((message, index) => <div key={index} className={`chat-message ${message.role}`}><span>{message.role === 'user' ? 'YOU' : 'AZMAT’S ASSISTANT'}</span><p>{message.content}</p></div>)}
         {busy && <p className="chat-typing" role="status">Thinking<span>…</span></p>}<div ref={end}/>
@@ -64,6 +65,9 @@ export default function Chatbot() {
       <form className="chat-form" onSubmit={event => { event.preventDefault(); send(question); }}><label className="sr-only" htmlFor="chat-question">Your question</label><input ref={input} id="chat-question" value={question} onChange={event => setQuestion(event.target.value)} maxLength={1000} placeholder="Ask about Azmat…" autoComplete="off"/><button type="submit" disabled={busy || !question.trim()} aria-label="Send message">↑</button></form>
       <p className="chat-disclosure">Messages are sent to Google for AI replies when connected. Don’t share sensitive information. Chat stays in this tab; AI can make mistakes.</p>
     </section>}
-    <button ref={trigger} className="chat-trigger" type="button" aria-label={open ? 'Hide chat' : 'Chat with Azmat’s Assistant'} aria-expanded={open} aria-controls="azmat-chat" onClick={() => open ? close() : setOpen(true)}><span aria-hidden="true">{open ? '×' : '✳'}</span>{open ? 'Close' : 'Ask about me'}</button>
+    <button ref={trigger} className="chat-trigger" type="button" aria-label={open ? 'Hide chat' : 'Chat with Azmat’s Assistant'} aria-expanded={open} aria-controls="azmat-chat" onClick={() => open ? close() : setOpen(true)}>
+      {open ? <FiX aria-hidden="true" /> : <FiMessageCircle aria-hidden="true" />}
+      <span>{open ? 'Close' : 'Ask about me'}</span>
+    </button>
   </div>;
 }

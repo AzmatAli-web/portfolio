@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 390" fill="none">
+  <defs>
+    <linearGradient id="trail" x1="12" y1="315" x2="345" y2="191" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93f3df" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#93f3df" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#93f3df"/>
+    </linearGradient>
+    <linearGradient id="far" x1="238" y1="156" x2="470" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7de7cb"/>
+      <stop offset=".55" stop-color="#dcfff2"/>
+      <stop offset="1" stop-color="#96f5df"/>
+    </linearGradient>
+    <linearGradient id="near" x1="395" y1="245" x2="486" y2="39" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#49c4ac"/>
+      <stop offset=".45" stop-color="#8bebd3"/>
+      <stop offset="1" stop-color="#ecfff8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="324" y1="245" x2="500" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36ac99"/>
+      <stop offset="1" stop-color="#14665e"/>
+    </linearGradient>
+    <path id="spark" d="M0-15C1-4 4-1 15 0 4 1 1 4 0 15-1 4-4 1-15 0-4-1-1-4 0-15Z"/>
+  </defs>
+  <path d="M4 279C65 362 193 345 202 266C210 194 103 203 125 274C144 335 250 316 312 209"
+        stroke="url(#trail)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 10"/>
+  <g stroke-linejoin="round" stroke-width="1.4">
+    <path d="M324 186 349 256 498 42Z" fill="url(#fold)" stroke="#41b5a2"/>
+    <path d="M349 256 359 198 407 213Z" fill="#106d60" stroke="#319989"/>
+    <path d="M212 145 498 42 324 186Z" fill="url(#far)" stroke="#b6fce7"/>
+    <path d="M359 198 498 42 447 251Z" fill="url(#near)" stroke="#bbfae9"/>
+    <path d="M349 256 359 198 498 42" stroke="#83deca"/>
+  </g>
+  <g fill="#adf5df">
+    <use href="#spark" transform="translate(185 104) scale(.9)"/>
+    <use href="#spark" transform="translate(485 282) scale(1.2)"/>
+    <use href="#spark" transform="translate(513 261) scale(.52)"/>
+    <use href="#spark" transform="translate(339 38) scale(.48)"/>
+    <circle cx="252" cy="62" r="2.5"/>
+    <circle cx="401" cy="322" r="2"/>
+    <circle cx="524" cy="165" r="2"/>
+  </g>
+</svg>
